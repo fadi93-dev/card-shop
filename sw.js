@@ -4,8 +4,12 @@ self.addEventListener("push", function (event) {
   const data = event.data ? event.data.json() : {};
   const title = data.title || "إشعار جديد";
   const options = {
-    body: data.body || "لديك تحديث جديد في التطبيق.",
-    icon: "/vite.svg", // استبدله بشعار تطبيقك داخل مجلد public
+    body: data.body || "لديك طلب جديد في التطبيق.",
+    icon: "/android-chrome-512x512.png",
+    badge: "/android-chrome-512x512.png",
+    vibrate: [200, 100, 200],
+    tag: "new-order-" + Date.now(),
+    renotify: true,
     data: { url: data.url || "/" },
   };
 

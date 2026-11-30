@@ -2,7 +2,7 @@
 
 const CACHE_NAME = "aleppocart-push-assets-v2";
 const ICON_URL = "/android-chrome-192x192.png";
-const BADGE_URL = "/badge-icon-96x96.png";
+const BADGE_URL = "/badge-icon-96x96.png?v=1";
 
 // 1. حفظ الصورتين في ذاكرة الجهاز فور تثبيت الـ Service Worker
 self.addEventListener("install", function (event) {

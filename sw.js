@@ -1,6 +1,6 @@
 /* global clients */
 
-const CACHE_NAME = "aleppocart-push-assets-v2";
+const CACHE_NAME = "aleppocart-push-assets-v3";
 const ICON_URL = "/android-chrome-192x192.png";
 const BADGE_URL = "/badge-icon-96x96.png?v=2";
 
@@ -21,8 +21,31 @@ self.addEventListener("activate", function (event) {
 });
 
 // 3. عرض الإشعار مع الشعار الملون والشارة الشفافة
+// self.addEventListener("push", function (event) {
+//   const data = event.data ? event.data.json() : {};
+//   const title = data.title || "إشعار جديد";
+//   const options = {
+//     body: data.body || "لديك طلب جديد في التطبيق.",
+//     icon: ICON_URL,
+//     badge: BADGE_URL,
+//     vibrate: [200, 100, 200],
+//     tag: "new-order-" + Date.now(),
+//     renotify: true,
+//     data: { url: data.url || "/" },
+//   };
+
+//   event.waitUntil(self.registration.showNotification(title, options));
+// });
 self.addEventListener("push", function (event) {
-  const data = event.data ? event.data.json() : {};
+  let data;
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = {
+      body: event.data ? event.data.text() : "لديك طلب جديد في التطبيق.",
+    };
+  }
+
   const title = data.title || "إشعار جديد";
   const options = {
     body: data.body || "لديك طلب جديد في التطبيق.",

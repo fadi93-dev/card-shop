@@ -1,6 +1,7 @@
 {
-  "name": "بطاقات حلب - دليل المحلات التجارية",
-  "short_name": "بطاقات حلب",
+  "name": "Aleppo Cart - الدليل الشامل للمحلات التجارية",
+  "short_name": "Aleppo Cart",
+  "start_url": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
